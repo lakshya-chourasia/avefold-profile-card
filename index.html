@@ -32,6 +32,14 @@ strong{display:block;margin-bottom:4px;color:var(--accent)}
 a{flex:1;min-height:48px}
 .primary{background:var(--ink);color:var(--card);border:none}
 [data-mode=dark] .day,html:not([data-mode=dark]) .night{display:none}
+
+dialog{width:min(92vw,380px);padding:22px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:20px}
+dialog::backdrop{background:#10102a99}
+dialog h2{margin:0;font-size:18px;text-transform:none;letter-spacing:0;color:inherit}
+dialog button{padding:0 14px}
+dialog input{width:100%;min-width:0;box-sizing:border-box;font:14px system-ui;color:inherit;background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:12px;margin:14px 0 8px}
+dialog a,dialog button#copy{width:100%;margin-top:8px}
+dialog p{margin-top:10px}
 </style>
 <main>
 <header>
@@ -70,6 +78,14 @@ a{flex:1;min-height:48px}
 </footer>
 </section>
 </main>
+<dialog aria-labelledby="contact-title">
+<div class="row"><h2 id="contact-title">Email Lakshya</h2><form method="dialog"><button aria-label="Close">✕</button></form></div>
+<input aria-label="Email address" readonly>
+<a id="gmail" class="primary" target="_blank" rel="noopener noreferrer">Compose in Gmail ↗</a>
+<a id="mail">Open email app</a>
+<button id="copy">Copy email address</button>
+<p role="status"></p>
+</dialog>
 <script>
 const root = document.documentElement;
 const toggle = document.querySelector('#theme');
@@ -96,5 +112,30 @@ skills.forEach(button => button.onclick = () => {
   skills.forEach(item => item.setAttribute('aria-pressed', item === button));
   [title.textContent, detail.textContent] = projects[button.textContent];
 });
+const contact = document.querySelector('dialog');
+const emailLink = document.querySelector('footer .primary');
+const address = contact.querySelector('input');
+const feedback = contact.querySelector('[role=status]');
+address.value = emailLink.href.slice(7);
+document.querySelector('#gmail').href = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(address.value);
+document.querySelector('#mail').href = emailLink.href;
+if (typeof contact.showModal === 'function') {
+  emailLink.addEventListener('click', event => {
+    event.preventDefault();
+    feedback.textContent = '';
+    contact.showModal();
+  });
+}
+address.onclick = () => address.select();
+document.querySelector('#copy').onclick = async () => {
+  try {
+    await navigator.clipboard.writeText(address.value);
+    feedback.textContent = 'Email address copied.';
+  } catch {
+    address.focus();
+    address.select();
+    feedback.textContent = 'Address selected. Use your device’s Copy command.';
+  }
+};
 </script>
 </html>
