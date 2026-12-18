@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lakshya Chourasia · Software Engineer</title>
+<style>
+*{box-sizing:border-box}
+:root{--bg:#edeef6;--card:white;--ink:#191835;--sub:#595975;--soft:#f4f4fb;--line:#dedeea;--accent:#5640cb;--sky:#9480f5;--light:#ffbe9b}
+:root[data-mode=dark]{color-scheme:dark;--bg:#0d0d1b;--card:#1c1c31;--ink:#faf9ff;--sub:#c1bdd8;--soft:#27273f;--line:#42425b;--accent:#b5a7ff;--sky:#111342;--light:#7760cb}
+body{margin:0;min-height:100svh;display:grid;place-items:center;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif;padding:24px 14px}
+main{width:min(100%,480px);background:var(--card);border-radius:26px;box-shadow:0 22px 65px #1814441c;overflow:hidden}
+header{position:relative}
+.art{display:block;width:100%}
+button,a{cursor:pointer;color:inherit;font:600 14px system-ui;text-decoration:none;border:1px solid var(--line);background:var(--card);border-radius:12px;display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px}
+button:hover,a:hover{filter:brightness(.92)}
+:focus-visible{outline:3px solid #ee8238;outline-offset:3px}
+#theme{position:absolute;right:16px;top:16px;width:44px;border-radius:50%;border:none}
+#theme svg,a svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+section{padding:0 clamp(18px,6vw,32px) 30px}
+.row{display:flex;align-items:center;justify-content:space-between}
+.avatar{position:relative;margin-top:-42px;background:#242149;color:white;border:5px solid var(--card);width:88px;height:88px;border-radius:50%;display:grid;place-items:center;font:bold 31px system-ui;letter-spacing:-2px}
+small{font-size:12px;font-weight:600;display:flex;align-items:center;gap:8px;margin-top:10px}
+small:before{content:'';width:8px;height:8px;border-radius:50%;background:#17af79;box-shadow:0 0 0 4px #17af791a}
+h1{font-size:clamp(23px,6.5vw,32px);letter-spacing:-.045em;line-height:1.2;margin:16px 0 5px}
+p{margin:0;color:var(--sub);font-size:14px}
+h2{font-size:11px;letter-spacing:1.6px;text-transform:uppercase;margin:24px 0 10px;color:var(--sub)}
+.skills,footer{display:flex;gap:8px}
+.skills button{flex:1;border-radius:24px;padding:0 5px}
+[aria-pressed=true]{background:var(--accent);color:var(--card);border-color:transparent}
+article{background:var(--soft);border-radius:14px;margin:14px 0 22px;padding:16px;min-height:114px}
+strong{display:block;margin-bottom:4px;color:var(--accent)}
+a{flex:1;min-height:48px}
+.primary{background:var(--ink);color:var(--card);border:none}
+[data-mode=dark] .day,html:not([data-mode=dark]) .night{display:none}
+</style>
+<main>
+<header>
+<svg class="art" viewBox="0 0 480 160" aria-hidden="true">
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="var(--sky)"/><stop offset=".85" stop-color="var(--light)"/></linearGradient>
+<path id="pine" d="M0 0l-4 13h2l-5 10h3l-6 11h8v6h4v-6h8L4 23h3L2 13h2Z"/>
+<g id="grove"><use href="#pine" y="9"/><use href="#pine" x="12"/><use href="#pine" x="24" y="15"/></g>
+</defs>
+<rect width="480" height="160" fill="url(#sky)"/>
+<circle cx="308" cy="76" r="51" fill="#fff" opacity=".12"/>
+<circle cx="308" cy="76" r="34" fill="#fff3d4"/>
+<path fill="#fff" d="M78 23l2 7 6 2-6 2-2 7-2-7-6-2 6-2zm143 28 1 4 5 1-5 1-1 5-1-5-5-1 5-1zm150-32 1 5 5 1-5 1-1 5-1-5-5-1 5-1z"/>
+<path fill="#8971cb" d="M0 88L85 59 124 81 166 70 233 103 264 90 296 101 392 59 480 89V160H0Z"/>
+<path fill="#57489f" d="M0 52L56 72 88 69 169 108 217 116 278 105 323 113 420 74 480 64V160H0Z"/>
+<path fill="#393373" d="M0 85L80 99 163 127 253 135 351 109 420 105 480 78V160H0Z"/>
+<g fill="#201e4b"><path d="M0 100Q100 144 228 146T480 104V160H0Z"/>
+<use href="#grove" transform="translate(5 45) scale(1.9)"/><use href="#grove" x="55" y="87"/><use href="#grove" x="92" y="100"/><use href="#grove" x="380" y="100"/><use href="#grove" transform="translate(418 72) scale(1.4)"/><use href="#grove" transform="translate(452 48) scale(1.9)"/></g>
+</svg>
+<button id="theme" aria-label="Switch to dark mode">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path class="day" d="M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z"/><g class="night"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"/></g></svg>
+</button>
+</header>
+<section>
+<div class="row"><div class="avatar" aria-hidden="true">LC</div><small>Open to work</small></div>
+<h1>Lakshya Chourasia</h1>
+<p>Software Engineer · Bhopal, India</p>
+<h2>Explore projects by skill</h2>
+<div class="skills">
+<button aria-pressed="true">Java</button><button aria-pressed="false">SQL</button><button aria-pressed="false">Python</button>
+</div>
+<article aria-live="polite" aria-atomic="true"><strong>SmartDesk</strong><p>I built a Java desktop app that lets employees report issues and support agents track tickets through resolution.</p></article>
+<footer>
+<a class="primary" href="mailto:lakshyachourasiaaaa@gmail.com"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="m3 7 9 6 9-6"/></svg>Email me</a>
+<a href="https://github.com/lakshya-chourasia" target="_blank" rel="noopener noreferrer">GitHub <svg viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+</footer>
+</section>
+</main>
+<script>
+const root = document.documentElement;
+const toggle = document.querySelector('#theme');
+function setTheme(mode) {
+  root.dataset.mode = mode;
+  toggle.setAttribute('aria-label', mode === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+}
+let saved;
+try { saved = localStorage.getItem('theme'); } catch {}
+setTheme(saved || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+toggle.onclick = () => {
+  setTheme(root.dataset.mode === 'dark' ? 'light' : 'dark');
+  try { localStorage.setItem('theme', root.dataset.mode); } catch {}
+};
+const title = document.querySelector('strong');
+const detail = document.querySelector('article p');
+const projects = {
+  Java: [title.textContent, detail.textContent],
+  SQL: ['SmartDesk · Ticket history', 'I used MySQL to store tickets, comments and status changes so agents can trace each issue from start to finish.'],
+  Python: ['Résumé Tailor', 'I built a Flask app that uses the Gemini API to tailor résumé content to a job description.']
+};
+const skills = document.querySelectorAll('.skills button');
+skills.forEach(button => button.onclick = () => {
+  skills.forEach(item => item.setAttribute('aria-pressed', item === button));
+  [title.textContent, detail.textContent] = projects[button.textContent];
+});
+</script>
+</html>
