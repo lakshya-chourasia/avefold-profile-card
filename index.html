@@ -25,6 +25,7 @@ h1{font-size:clamp(23px,6.5vw,32px);letter-spacing:-.045em;line-height:1.2;margi
 p{margin:0;color:var(--sub);font-size:14px}
 h2{font-size:11px;letter-spacing:1.6px;text-transform:uppercase;margin:24px 0 10px;color:var(--sub)}
 .skills,footer{display:flex;gap:8px}
+.skills{flex-wrap:wrap}
 .skills span{padding:5px 15px;border-radius:20px;background:var(--soft);color:var(--accent);font-size:14px;font-weight:600}
 .projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(155px,100%),1fr));gap:10px;margin-bottom:22px}
 .projects a{display:block;background:var(--soft);padding:14px;font-size:13px;color:var(--sub);font-weight:400}
@@ -42,6 +43,10 @@ dialog button{padding:0 14px}
 dialog input{width:100%;min-width:0;box-sizing:border-box;font:14px system-ui;color:inherit;background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:12px;margin:14px 0 8px}
 dialog a,dialog button#copy{width:100%;margin-top:8px}
 dialog p{margin-top:10px}
+#more-skills[hidden]{display:none}
+#expand{border:0;color:var(--accent);background:transparent;padding:0 4px}
+#expand::after{content:"";width:6px;height:6px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)}
+#expand[aria-expanded=true]::after{transform:rotate(225deg)}
 </style>
 <main>
 <header>
@@ -71,6 +76,8 @@ dialog p{margin-top:10px}
 <p>Software Engineer · Bhopal, India</p>
 <h2>Technical skills</h2>
 <div class="skills"><span>Java</span><span>SQL</span><span>Python</span></div>
+<button id="expand" aria-controls="more-skills" aria-expanded="false">Show all skills</button>
+<div id="more-skills" class="skills" hidden><span>JavaScript</span><span>TypeScript</span><span>React</span><span>MySQL</span><span>PostgreSQL</span><span>PyTorch</span><span>OpenCV</span></div>
 <h2>Featured projects</h2>
 <div class="projects">
 <a href="https://melophilemusic.vercel.app/" target="_blank" rel="noopener noreferrer"><strong>Melophile ↗</strong>Stream music in your browser.</a>
@@ -128,6 +135,13 @@ document.querySelector('#copy').onclick = async () => {
     address.select();
     feedback.textContent = 'Address selected. Use your device’s Copy command.';
   }
+};
+const expand = document.querySelector('#expand');
+const moreSkills = document.querySelector('#more-skills');
+expand.onclick = () => {
+  moreSkills.hidden = !moreSkills.hidden;
+  expand.setAttribute('aria-expanded', String(!moreSkills.hidden));
+  expand.textContent = moreSkills.hidden ? 'Show all skills' : 'Show fewer skills';
 };
 </script>
 </html>
