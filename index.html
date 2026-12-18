@@ -25,9 +25,11 @@ h1{font-size:clamp(23px,6.5vw,32px);letter-spacing:-.045em;line-height:1.2;margi
 p{margin:0;color:var(--sub);font-size:14px}
 h2{font-size:11px;letter-spacing:1.6px;text-transform:uppercase;margin:24px 0 10px;color:var(--sub)}
 .skills,footer{display:flex;gap:8px}
-.skills button{flex:1;border-radius:24px;padding:0 5px}
-[aria-pressed=true]{background:var(--accent);color:var(--card);border-color:transparent}
-article{background:var(--soft);border-radius:14px;margin:14px 0 22px;padding:16px;min-height:114px}
+.skills span{padding:5px 15px;border-radius:20px;background:var(--soft);color:var(--accent);font-size:14px;font-weight:600}
+.projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(155px,100%),1fr));gap:10px;margin-bottom:22px}
+.projects a{display:block;background:var(--soft);padding:14px;font-size:13px;color:var(--sub);font-weight:400}
+.projects strong{font-size:16px}
+.projects a:hover{border-color:var(--accent)}
 strong{display:block;margin-bottom:4px;color:var(--accent)}
 a{flex:1;min-height:48px}
 .primary{background:var(--ink);color:var(--card);border:none}
@@ -67,11 +69,13 @@ dialog p{margin-top:10px}
 <div class="row"><div class="avatar" aria-hidden="true">LC</div><small>Open to work</small></div>
 <h1>Lakshya Chourasia</h1>
 <p>Software Engineer · Bhopal, India</p>
-<h2>Explore projects by skill</h2>
-<div class="skills">
-<button aria-pressed="true">Java</button><button aria-pressed="false">SQL</button><button aria-pressed="false">Python</button>
+<h2>Technical skills</h2>
+<div class="skills"><span>Java</span><span>SQL</span><span>Python</span></div>
+<h2>Featured projects</h2>
+<div class="projects">
+<a href="https://melophilemusic.vercel.app/" target="_blank" rel="noopener noreferrer"><strong>Melophile ↗</strong>Stream music in your browser.</a>
+<a href="https://cut-out-ai.vercel.app/" target="_blank" rel="noopener noreferrer"><strong>CutOut AI ↗</strong>Remove image backgrounds with AI.</a>
 </div>
-<article aria-live="polite" aria-atomic="true"><strong>SmartDesk</strong><p>I built a Java desktop app that lets employees report issues and support agents track tickets through resolution.</p></article>
 <footer>
 <a class="primary" href="mailto:lakshyachourasiaaaa@gmail.com"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="m3 7 9 6 9-6"/></svg>Email me</a>
 <a href="https://github.com/lakshya-chourasia" target="_blank" rel="noopener noreferrer">GitHub <svg viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
@@ -100,18 +104,6 @@ toggle.onclick = () => {
   setTheme(root.dataset.mode === 'dark' ? 'light' : 'dark');
   try { localStorage.setItem('theme', root.dataset.mode); } catch {}
 };
-const title = document.querySelector('strong');
-const detail = document.querySelector('article p');
-const projects = {
-  Java: [title.textContent, detail.textContent],
-  SQL: ['SmartDesk · Ticket history', 'I used MySQL to store tickets, comments and status changes so agents can trace each issue from start to finish.'],
-  Python: ['Résumé Tailor', 'I built a Flask app that uses the Gemini API to tailor résumé content to a job description.']
-};
-const skills = document.querySelectorAll('.skills button');
-skills.forEach(button => button.onclick = () => {
-  skills.forEach(item => item.setAttribute('aria-pressed', item === button));
-  [title.textContent, detail.textContent] = projects[button.textContent];
-});
 const contact = document.querySelector('dialog');
 const emailLink = document.querySelector('footer .primary');
 const address = contact.querySelector('input');
